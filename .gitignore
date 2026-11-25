@@ -10,3 +10,4 @@ __pycache__/
 # Optionally, you can ignore the model file if it gets too large,
 # but we will keep it for now since it's small and required to run out of the box.
 # backend/model.pkl
+*.png
