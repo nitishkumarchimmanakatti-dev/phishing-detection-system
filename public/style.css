@@ -7,6 +7,7 @@
     --accent-blue: #3b82f6;
     --accent-purple: #8b5cf6;
     --safe-color: #10b981;
+    --warning-color: #f59e0b;
     --danger-color: #ef4444;
 }
 
@@ -26,6 +27,7 @@ body {
     align-items: center;
     overflow-x: hidden;
     position: relative;
+    padding: 2rem 0;
 }
 
 .background-orbs {
@@ -78,14 +80,14 @@ body {
 
 .container {
     width: 100%;
-    max-width: 600px;
-    padding: 2rem;
+    max-width: 680px;
+    padding: 1.5rem;
     z-index: 1;
 }
 
 header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
 }
 
 .logo {
@@ -99,7 +101,7 @@ header {
 
 .subtitle {
     color: var(--text-secondary);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
 }
 
 .glass-panel {
@@ -108,7 +110,7 @@ header {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--card-border);
     border-radius: 1.5rem;
-    padding: 2.5rem;
+    padding: 2.25rem;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
@@ -117,7 +119,7 @@ header {
     gap: 1rem;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
     .input-group {
         flex-direction: column;
     }
@@ -183,8 +185,8 @@ button:active {
 }
 
 .result-box {
-    margin-top: 2.5rem;
-    padding-top: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
     border-top: 1px solid var(--card-border);
     animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -220,6 +222,12 @@ button:active {
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
+.badge.warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-color);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
 .badge.danger {
     background: rgba(239, 68, 68, 0.15);
     color: var(--danger-color);
@@ -250,13 +258,14 @@ button:active {
     height: 100%;
     width: 0%;
     border-radius: 4px;
-    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 1.2s ease;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.8s ease;
 }
 
 .details {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(0, 0, 0, 0.25);
     border-radius: 0.75rem;
     padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .details p {
@@ -267,48 +276,67 @@ button:active {
 
 /* Icons styling */
 .icon-safe { color: var(--safe-color); }
+.icon-warning { color: var(--warning-color); }
 .icon-danger { color: var(--danger-color); }
 
-/* Analysis Steps */
+/* Analysis Steps / Real Checks */
 .analysis-steps {
     margin-bottom: 1.5rem;
-    background: rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.2);
     border-radius: 0.75rem;
     padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .analysis-steps h3 {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     color: var(--text-secondary);
     margin-bottom: 1rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
 }
 
 .analysis-steps ul {
     list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
 }
 
 .analysis-step {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.75rem;
+    align-items: flex-start;
+    gap: 0.85rem;
     font-size: 0.9rem;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-}
-
-.analysis-step.active {
-    opacity: 1;
+    transition: all 0.3s ease;
 }
 
 .step-icon {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.step-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.step-detail {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
 }
 
 .step-spinner {
@@ -323,7 +351,7 @@ button:active {
 /* History Card */
 .history-card {
     margin-top: 2rem;
-    padding: 1.5rem 2.5rem;
+    padding: 1.5rem 2.25rem;
 }
 
 .history-card h2 {
@@ -358,6 +386,10 @@ button:active {
     border-left-color: var(--danger-color);
 }
 
+.history-item.suspicious {
+    border-left-color: var(--warning-color);
+}
+
 .history-item.safe {
     border-left-color: var(--safe-color);
 }
@@ -367,7 +399,7 @@ button:active {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 70%;
+    max-width: 65%;
 }
 
 .history-date {
